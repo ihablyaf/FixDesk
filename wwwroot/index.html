@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>FixDesk | Repair Manager</title>
+  <link rel="stylesheet" href="/styles.css?v=6">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <aside class="sidebar">
+    <a class="brand" href="#dashboard" aria-label="FixDesk dashboard">
+      <span class="brand-icon" aria-hidden="true">F</span>
+      <span>FixDesk<small>Repair workspace</small></span>
+    </a>
+    <nav aria-label="Workspace">
+      <a class="nav" href="#dashboard" data-view="dashboard"><span aria-hidden="true">◫</span>Dashboard</a>
+      <a class="nav" href="#jobs" data-view="jobs"><span aria-hidden="true">▤</span>Repair jobs<b id="navCount">0</b></a>
+      <a class="nav" href="#customers" data-view="customers"><span aria-hidden="true">♙</span>Customers</a>
+      <a class="nav" href="#inventory" data-view="inventory"><span aria-hidden="true">▦</span>Parts inventory</a>
+    </nav>
+    <button type="button" class="shop-profile" id="openProfile" aria-label="Open repair shop profile">
+      <span id="shopAvatar" class="avatar">RS</span>
+      <span class="shop-copy"><b id="shopName">Repair shop</b><small>Shop profile</small></span>
+      <span aria-hidden="true">···</span>
+    </button>
+  </aside>
+  <main id="content" tabindex="-1">
+    <header class="topbar"><div>Workspace <span aria-hidden="true">/</span> <b id="currentPage">Dashboard</b></div><span class="local"><i></i> Local workspace</span></header>
+    <div class="page">
+      <section class="view" id="dashboardView" aria-labelledby="dashboardTitle">
+        <div class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow" id="today"></p>
+            <h1 id="dashboardTitle">Repair overview</h1>
+            <p>See what’s in the shop, what’s ready, and what’s still due.</p>
+            <button class="primary hero-button" id="newJob">＋ New repair job</button>
+          </div>
+          <div class="pc-scene" aria-hidden="true"><div class="pc-monitor"><i><b></b></i></div><div class="pc-tower"><i></i><i></i><b></b></div></div>
+        </div>
+        <div class="stats" aria-label="Shop totals">
+          <article class="stat"><span>All repair jobs</span><strong id="total">—</strong></article>
+          <article class="stat"><span>In progress</span><strong id="active">—</strong></article>
+          <article class="stat"><span>Ready for pickup</span><strong id="ready">—</strong></article>
+          <article class="stat"><span>Completed revenue</span><strong id="revenue">—</strong></article>
+          <article class="stat"><span>Payments due</span><strong id="outstanding">—</strong></article>
+          <article class="stat"><span>Customers / low stock</span><strong><span id="customerCount">—</span> <span class="divider">/</span> <span id="lowStock">—</span></strong></article>
+        </div>
+        <section class="panel">
+          <div class="panel-title"><h2>Recent repairs</h2><a class="outline" href="#jobs">View all jobs →</a></div>
+          <ul class="recent" id="recentJobs"></ul>
+          <p class="empty" id="recentEmpty" hidden>No repairs yet. Create a repair job to get started.</p>
+        </section>
+      </section>
+
+      <section class="view" id="jobsView" aria-labelledby="jobsTitle" hidden>
+        <div class="title-row"><div><h1 id="jobsTitle">Repair jobs</h1><p>Track devices, repair status, and payments.</p></div><button class="primary" id="panelNew">＋ New repair job</button></div>
+        <section class="panel">
+          <div class="filters">
+            <label class="search"><span aria-hidden="true">⌕</span><input id="search" aria-label="Search repair jobs" placeholder="Search customer, device, or issue"></label>
+            <select id="filter" aria-label="Filter jobs by status"><option value="All">All statuses</option><option>Received</option><option>Diagnosing</option><option value="WaitingForParts">Waiting for parts</option><option value="InRepair">In repair</option><option value="ReadyForPickup">Ready for pickup</option><option>Completed</option></select>
+            <span class="result-count" id="jobCount" aria-live="polite"></span>
+          </div>
+          <div class="table-wrap"><table aria-label="Repair jobs"><thead><tr><th>Customer / Job</th><th>Device / Issue</th><th>Status</th><th>Due date</th><th>Total</th><th>Paid</th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table></div>
+          <p id="empty" class="empty" hidden></p>
+        </section>
+      </section>
+
+      <section class="view" id="customersView" aria-labelledby="customersTitle" hidden>
+        <div class="title-row"><div><h1 id="customersTitle">Customers</h1><p>Find contact details and devices from your repair history.</p></div></div>
+        <section class="panel">
+          <div class="filters"><label class="search"><span aria-hidden="true">⌕</span><input id="customerSearch" aria-label="Search customers" placeholder="Search name, phone, or email"></label><span class="result-count" id="customerResults" aria-live="polite"></span></div>
+          <div class="table-wrap"><table aria-label="Customer directory"><thead><tr><th>Customer</th><th>Contact</th><th>Devices</th><th>Repairs</th><th>Last repair</th></tr></thead><tbody id="customerRows"></tbody></table></div>
+          <p id="customerEmpty" class="empty" hidden></p>
+        </section>
+      </section>
+
+      <section class="view" id="inventoryView" aria-labelledby="inventoryTitle" hidden>
+        <div class="title-row"><div><h1 id="inventoryTitle">Parts inventory</h1><p>See available stock, prices, and which parts need reordering.</p></div><button class="primary" id="newPart">＋ Add part</button></div>
+        <section class="panel">
+          <div class="filters"><label class="search"><span aria-hidden="true">⌕</span><input id="partSearch" aria-label="Search inventory" placeholder="Search part name, SKU, or category"></label><label class="checkbox"><input type="checkbox" id="lowOnly"> Low stock only</label><span class="result-count" id="partResults" aria-live="polite"></span></div>
+          <div class="table-wrap"><table aria-label="Parts inventory"><thead><tr><th>Part / SKU</th><th>Category</th><th>In stock</th><th>Unit cost</th><th>Sale price</th><th>Actions</th></tr></thead><tbody id="partRows"></tbody></table></div>
+          <p id="partEmpty" class="empty" hidden></p>
+        </section>
+      </section>
+      <footer>FixDesk · PC repair management</footer>
+    </div>
+  </main>
+<dialog id="jobDialog" aria-labelledby="modalTitle"><form id="jobForm"><div class="modal-head"><div><span class="eyebrow">REPAIR INTAKE</span><h2 id="modalTitle">New repair job</h2></div><button type="button" class="close" aria-label="Close dialog" id="close">×</button></div><input type="hidden" id="jobId"><div class="form-grid"><label>Customer name *<input id="customerName" required placeholder="e.g. Alex Morgan"></label><label>Phone<input id="phone" placeholder="Phone number"></label><label>Email<input id="email" type="email" placeholder="name@email.com"></label><label>Device type *<select id="device"><option>Laptop</option><option>Desktop PC</option><option>All-in-one</option><option>Tablet</option><option>Other</option></select></label><label>Brand<input id="brand" placeholder="e.g. Dell"></label><label>Model<input id="model" placeholder="e.g. XPS 15"></label><label>Serial number<input id="serialNumber" placeholder="Optional"></label><label>Status<select id="status"><option>Received</option><option>Diagnosing</option><option value="WaitingForParts">Waiting for parts</option><option value="InRepair">In repair</option><option value="ReadyForPickup">Ready for pickup</option><option>Completed</option></select></label><label>Due date<input id="dueDate" type="date"></label><label>Service / labor charge<input id="cost" type="number" min="0" step="0.01" value="0"></label><label>Amount paid<input id="amountPaid" type="number" min="0" step="0.01" value="0"></label><div class="wide parts-picker"><b>Parts used</b><div class="part-add"><select id="partPick" aria-label="Inventory part"><option value="">Choose a part from inventory</option></select><input id="partQty" aria-label="Quantity to add" type="number" min="1" value="1"><button type="button" class="outline" id="addPartToJob">Add part</button></div><div id="usedPartsList"></div><small>Selected parts are reserved from inventory and included on the invoice.</small><strong id="jobTotalPreview"></strong></div><label class="wide">Reported issue *<textarea id="issue" rows="3" required placeholder="Describe the problem reported by the customer"></textarea></label><label class="wide">Technician notes<textarea id="notes" rows="2" placeholder="Diagnosis, parts, or other notes"></textarea></label></div><div class="form-error" id="formError"></div><div class="modal-actions"><button type="button" class="outline danger" id="deleteJob" hidden>Delete job</button><button type="button" class="outline" id="printInvoice" hidden>Print invoice</button><span></span><button type="button" class="outline" id="cancel">Cancel</button><button type="submit" class="primary">Save repair job</button></div></form></dialog>
+<dialog id="partDialog" aria-labelledby="partModalTitle"><form id="partForm"><div class="modal-head"><div><span class="eyebrow">INVENTORY</span><h2 id="partModalTitle">Add part</h2></div><button type="button" class="close" aria-label="Close dialog" id="partClose">×</button></div><input type="hidden" id="partId"><div class="form-grid"><label>Part name *<input id="partName" required></label><label>SKU<input id="partSku"></label><label>Category<input id="partCategory" value="General"></label><label>Quantity<input id="partQuantity" type="number" min="0" value="0"></label><label>Low stock alert at<input id="partReorderAt" type="number" min="0" value="2"></label><label>Unit cost<input id="partUnitCost" type="number" min="0" step="0.01" value="0"></label><label>Sale price<input id="partSalePrice" type="number" min="0" step="0.01" value="0"></label></div><div class="form-error" id="partError"></div><div class="modal-actions"><button type="button" class="outline danger" id="deletePart" hidden>Delete part</button><span></span><button type="button" class="outline" id="partCancel">Cancel</button><button type="submit" class="primary">Save part</button></div></form></dialog><dialog id="profileDialog" aria-label="Repair shop profile"><form id="profileForm"><div class="modal-head"><div><span class="eyebrow">WORKSPACE SETTINGS</span><h2>Repair shop profile</h2></div><button type="button" class="close" aria-label="Close dialog" id="profileClose">×</button></div><div class="form-grid"><label>Shop name *<input id="profileName" maxlength="80" required></label><label>Owner / contact name<input id="profileOwner" maxlength="80"></label><label>Phone<input id="profilePhone" maxlength="40"></label><label>Email<input id="profileEmail" type="email" maxlength="120"></label><label>Currency<select id="profileCurrency"><option value="USD">USD — US Dollar</option><option value="MAD">MAD — Moroccan Dirham</option><option value="EUR">EUR — Euro</option><option value="GBP">GBP — Pound Sterling</option></select></label></div><div class="form-error" id="profileError"></div><div class="modal-actions"><span></span><button type="button" class="outline" id="profileCancel">Cancel</button><button type="submit" class="primary">Save profile</button></div></form></dialog><div id="toast" class="toast" role="status"></div>
+  <script src="/overview.js?v=7"></script>
+  <script src="/repairs.js?v=7"></script>
+  <script src="/inventory.js?v=7"></script>
+  <script src="/app.js?v=7"></script>
+</body></html>

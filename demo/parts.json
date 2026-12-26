@@ -1,0 +1,12 @@
+[
+  {
+    "Id": "85cf13f7-d64d-4c0b-8706-78df32dc1290",
+    "Name": "256GB NVMe SSD",
+    "Sku": "SSD-256",
+    "Category": "Storage",
+    "Quantity": 2,
+    "ReorderAt": 2,
+    "UnitCost": 25,
+    "SalePrice": 55
+  }
+]

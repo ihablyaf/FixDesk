@@ -1,0 +1,25 @@
+[
+  {
+    "Id": "97531616-e817-4690-aa68-18f5db486a2c",
+    "CustomerName": "Demo Customer",
+    "Phone": "555-0142",
+    "Email": "demo@example.com",
+    "Device": "Laptop",
+    "Brand": "Dell",
+    "Model": "Latitude 5420",
+    "Issue": "Slow startup. Replace the worn SSD.",
+    "Status": 3,
+    "Cost": 120,
+    "AmountPaid": 55,
+    "UsedParts": [
+      {
+        "PartId": "85cf13f7-d64d-4c0b-8706-78df32dc1290",
+        "Name": "256GB NVMe SSD",
+        "Quantity": 1,
+        "UnitPrice": 55
+      }
+    ],
+    "CreatedAt": "2026-12-08T10:00:00+00:00",
+    "UpdatedAt": "2026-12-10T10:00:00+00:00"
+  }
+]
